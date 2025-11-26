@@ -1,0 +1,25 @@
+log:
+  level: info
+
+api:
+  docs_url: /docs
+  redoc_url: /redoc
+  root_path:
+  timeout: 30
+
+db:
+  uri: changeit
+  create_all: false
+
+llm:
+  api_base: changeit
+  api_key: changeit
+  model_id: changeit
+  temperature: 0.00001
+  max_steps: 5
+
+store:
+  api_base: http://localhost:5003
+
+social:
+  api_base: http://localhost:5002

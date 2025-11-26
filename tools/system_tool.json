@@ -1,0 +1,158 @@
+[
+  {
+    "name": "calendar-add-event",
+    "description": "添加日历事件，约定日程的工具，用于帮机主添加日程",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "用户添加的日历事件内容,如跟小明一起吃饭"
+        },
+        "startDatetime": {
+          "type": "string",
+          "description": "事件开始的时间, 格式为YYYY-MM-DDTHH:MM:SS, 比如2025-08-29T14:30:00"
+        },
+        "endDatetime": {
+          "type": "string",
+          "description": "事件结束的时间, 格式为YYYY-MM-DDTHH:MM:SS, 比如2025-08-29T15:30:00"
+        }
+      },
+      "required": [
+        "title",
+        "startDatetime",
+        "endDatetime"
+      ]
+    }
+  },
+  {
+    "name": "calendar-get-free-time-slots",
+    "description": "查询空闲时间、空闲日程的工具，用于查询机主的空闲时间、空闲日程",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "startDatetime": {
+          "type": "string",
+          "description": "查询的开始时间, 格式为YYYY-MM-DDTHH:MM:SS, 比如2025-08-29T14:30:00"
+        },
+        "endDatetime": {
+          "type": "string",
+          "description": "查询的结束时间, 格式为YYYY-MM-DDTHH:MM:SS, 比如2025-08-29T14:30:00"
+        }
+      },
+      "required": [
+        "startDatetime",
+        "endDatetime"
+      ]
+    }
+  },
+  {
+    "name": "calendar-get-events",
+    "description": "查询给定时间段内机主已有日历事件、机主已有日程的工具",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "startDatetime": {
+          "type": "string",
+          "description": "查询的开始时间, 格式为YYYY-MM-DDTHH:MM:SS, 比如2025-08-29T14:30:00"
+        },
+        "endDatetime": {
+          "type": "string",
+          "description": "查询的结束时间, 格式为YYYY-MM-DDTHH:MM:SS, 比如2025-08-29T14:30:00"
+        }
+      },
+      "required": [
+        "startDatetime",
+        "endDatetime"
+      ]
+    }
+  },
+  {
+    "name": "system-get-current-location",
+    "description": "获取机主系统位置信息的工具",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "system-make-phone-call",
+    "description": "拨打电话的工具",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "要拨打的的联系人名称"
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "要拨打的电话号码"
+        },
+        "content": {
+          "type": "string",
+          "description": "拨打电话时的内容"
+        },
+        "owner_info": {
+          "type": "object",
+          "description": "机主信息，通常是机主的姓名或其他标识，用于在通话时向对方介绍自己，包括位置信息等",
+          "properties": {
+            "info": {
+              "type": "string",
+              "description": "机主的基本信息，如姓名、职位等"
+            },
+            "emergency": {
+              "type": "boolean",
+              "description": "是否为紧急电话"
+            }
+          },
+          "required": [
+            "info",
+            "emergency"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "phoneNumber",
+        "content",
+        "owner_info"
+      ]
+    }
+  },
+  {
+    "name": "system-end-call",
+    "description": "结束当前通话",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "system-query-contacts",
+    "description": "查询联系人的工具",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "查询联系人时的关键词"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  {
+    "name": "system-get-all-contacts",
+    "description": "获取所有联系人的工具",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  }
+]

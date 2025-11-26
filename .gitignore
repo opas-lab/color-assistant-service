@@ -1,0 +1,4 @@
+__pycache__/
+.idea/
+results/
+config/config.yaml
